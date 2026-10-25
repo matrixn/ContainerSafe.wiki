@@ -61,4 +61,14 @@ Invalid loaded files are preserved and surfaced as errors rather than silently r
 
 ---
 
-**Source basis (reviewed snapshot):** [src/servers/storage.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/storage.rs), [native/src/settings.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/settings.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/model.rs).
+**Source basis (reviewed snapshot):** [src/servers/storage.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/storage.rs), [native/src/settings.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/settings.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/model.rs).
+
+
+## Database metadata (0.35)
+
+A generated SQLite database entry can contain optional `source_path`, copied from
+`containersafe.sqlite.path` for display and execution binding. Older reports without
+that field deserialize with an empty value. No database passwords are added to desktop
+settings. A plan with a selected dump authorizes the exact temporary source
+`<restore_root>/containersafe-db-<job-uuid>` in its exported agent configuration;
+re-export after changing selections. See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups).

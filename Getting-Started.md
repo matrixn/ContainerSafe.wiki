@@ -61,4 +61,9 @@ For direct PC storage or downloads, continue with [Backup destinations](https://
 
 ---
 
-**Source basis (reviewed snapshot):** [native/ui/dialogs/server-form.slint](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/ui/dialogs/server-form.slint), [native/ui/backup-panel.slint](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/ui/backup-panel.slint), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs).
+**Source basis (reviewed snapshot):** [native/ui/dialogs/server-form.slint](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/ui/dialogs/server-form.slint), [native/ui/backup-panel.slint](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/ui/backup-panel.slint), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs).
+
+
+## Database export workflow (0.35)
+
+See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups) for native export methods, private staging, credentials, DSM permissions, consistency boundaries and manual import. Restic file verification alone does not prove database/application recovery.

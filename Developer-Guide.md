@@ -2,7 +2,7 @@
 
 ## Version and toolchain
 
-The root and native manifests declare `0.34.0`; `src/lib.rs` exposes display version `0.34`. `rust-toolchain.toml` pins **Rust 1.99.1** with rustfmt/Clippy. The UI uses Slint **1.18.1**. Keep both lockfiles and the display version consistent; avoid unrelated dependency upgrades.
+The root and native manifests declare `0.35.0`; `src/lib.rs` exposes display version `0.35`. `rust-toolchain.toml` pins **Rust 1.99.1** with rustfmt/Clippy. The UI uses Slint **1.18.1**. Keep both lockfiles and the display version consistent; avoid unrelated dependency upgrades.
 
 Windows needs Rust/MSVC, Visual Studio C++ Build Tools and a Windows SDK. SSH uses `russh`/`ring`, not OpenSSL, WinCNG-only libssh2, Perl or a system OpenSSL install. A transitive/build-tool prerequisite in old prose is not evidence that the current SSH backend uses OpenSSL.
 
@@ -80,4 +80,22 @@ This Wiki task does not authorize a release or modify application sources. For m
 
 ---
 
-**Source basis (reviewed snapshot):** [rust-toolchain.toml](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/rust-toolchain.toml), [Cargo.toml](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/Cargo.toml), [native/Cargo.toml](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/Cargo.toml), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/main.rs), [scripts/update-translations.py](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/scripts/update-translations.py), [.github/workflows/release.yml](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/.github/workflows/release.yml).
+**Source basis (reviewed snapshot):** [rust-toolchain.toml](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/rust-toolchain.toml), [Cargo.toml](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/Cargo.toml), [native/Cargo.toml](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/Cargo.toml), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/main.rs), [scripts/update-translations.py](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/scripts/update-translations.py), [.github/workflows/release.yml](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/.github/workflows/release.yml).
+
+
+The new adapter boundary is `src/database.rs` plus the exact POSIX script
+`src/database_dump.sh`. `native/src/backup_ui.rs` binds reviewed database engines
+and SQLite paths against refreshed inventory, prepares exports, invokes the existing
+Restic transport and then explicitly finishes the cleanup guard. `plan.rs` protects
+live mounts and adds optional `source_path` metadata for labelled SQLite. No OpenSSL
+or new Cargo dependency is introduced.
+
+Run the opt-in Linux Docker/Restic lab separately from default Cargo tests:
+
+```sh
+python3 scripts/database_lab.py --restic /absolute/path/to/restic
+```
+
+It uses only disposable UUID-named containers, publishes no ports and removes only
+its own containers/anonymous volumes. Initial image pulls and SQLite package installation
+need network access; no production NAS data is used.

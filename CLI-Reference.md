@@ -67,4 +67,4 @@ See [Configuration and storage](https://github.com/matrixn/ContainerSafe/wiki/Co
 
 ---
 
-**Source basis (reviewed snapshot):** [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/main.rs), [src/preflight.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/preflight.rs), [src/restic_lab.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/restic_lab.rs), [src/servers/storage.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/storage.rs).
+**Source basis (reviewed snapshot):** [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/main.rs), [src/preflight.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/preflight.rs), [src/restic_lab.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/restic_lab.rs), [src/servers/storage.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/storage.rs).

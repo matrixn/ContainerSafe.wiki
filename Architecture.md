@@ -9,6 +9,9 @@ flowchart TD
     SM --> DD[Docker discovery]
     DD --> PL[Plan and explicit selection]
     PL --> EX[Desktop execution orchestration]
+    EX --> DB[Native database exports when selected]
+    DB --> ST[Exclusive private host staging]
+    ST --> DR
     EX --> DR[Direct Restic shell over SSH]
     EX --> AG[Configured Linux stdio agent over SSH]
     DR --> RE[Server Restic]
@@ -36,6 +39,7 @@ flowchart TD
 | `src/preflight.rs` | Partial read-only mount/readability checks, not execution authorization |
 | `src/restic.rs` | Typed Restic operations, guarded processes, check/restore/copy and secret references |
 | `src/direct_backup.rs`, `.sh` | Remote direct execution with Linux path/password/source guards |
+| `src/database.rs`, `src/database_dump.sh` | Supported engines, explicit SQLite labels, running-ID/path binding, native export scripts and temporary-stage cleanup |
 | `src/backup.rs` | Destination semantics and request-bound desktop/agent transport |
 | `src/agent.rs` | Configured Linux jobs, permissions, versioned stdio protocol and PC authorization |
 | `native/src/main.rs`, `server_ui.rs` | Inventory views, identity-bound UI state and server management |
@@ -71,4 +75,9 @@ The CLI has discovery/planning/preflight/lab modes, not all desktop backup actio
 
 ---
 
-**Source basis (reviewed snapshot):** [src/lib.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/lib.rs), [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/main.rs), [src/agent.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/agent.rs), [src/transfer/mod.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/mod.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/main.rs).
+**Source basis (reviewed snapshot):** [src/lib.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/lib.rs), [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/main.rs), [src/agent.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/agent.rs), [src/transfer/mod.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/mod.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/main.rs).
+
+
+## Database export workflow (0.35)
+
+See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups) for native export methods, private staging, credentials, DSM permissions, consistency boundaries and manual import. Restic file verification alone does not prove database/application recovery.

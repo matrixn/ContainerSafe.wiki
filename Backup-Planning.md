@@ -6,7 +6,7 @@
 flowchart TD
     A[Discovered item starts as No backup] --> B{Eligible file source?}
     B -->|Yes| C[Choose Include or Exclude]
-    B -->|Database| D[Review unavailable or planned strategy]
+    B -->|Database| D[Select a supported database export]
     C --> E[Save selections and validate]
     D --> E
     E --> F[Separate executable file-only plan]
@@ -21,11 +21,11 @@ A discovery report describes candidate data; a selection records deliberate deci
 | **No backup** | `pending` | No method chosen; review still required |
 | **Include** | `include` | Approve an eligible file source; does not start a backup |
 | **Exclude** | `exclude` | Deliberately omit an item |
-| **Logical dump** | `logical_dump` | PostgreSQL planning choice only; execution adapter is not implemented |
+| **Logical dump** | `logical_dump` | Execute a supported engine export before Restic encrypts it; see Database backups |
 
 Information icons beside selections explain the available choices and blocked database operations. Sources classified by the recognized PostgreSQL/MySQL/MariaDB and Redis/Valkey policies cannot be added through generic file backup. Detection is heuristic; a custom image or embedded database can need consistency handling even when no database warning appears. Unsupported database entries show explanation rather than a working dump action.
 
-**Important:** a plan containing selected **Logical dump** operations is rejected by the desktop execution layer. To test implemented file backup, use a file-only selection and explicitly exclude unsupported database operations. Excluding database storage does not make the remaining application backup complete.
+**Logical dump** now runs for PostgreSQL, MariaDB/MySQL, Redis/Valkey, MongoDB replica sets and explicitly labelled SQLite. Database-only plans work. Read [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups) for required tools, credential conventions, global read-lock behavior, topology limits and manual import. A dump failure aborts backup; raw live volumes remain prohibited.
 
 ## From Containers to Backup plans
 
@@ -51,4 +51,4 @@ See [Backup destinations](https://github.com/matrixn/ContainerSafe/wiki/Backup-D
 
 ---
 
-**Source basis (reviewed snapshot):** [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/plan.rs), [src/selection.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/selection.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/main.rs).
+**Source basis (reviewed snapshot):** [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/plan.rs), [src/selection.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/selection.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/main.rs).

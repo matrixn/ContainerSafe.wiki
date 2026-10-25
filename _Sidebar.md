@@ -1,6 +1,6 @@
 ## ContainerSafe
 
-[Documentation home](https://github.com/matrixn/ContainerSafe/wiki/Home) · **v0.34**
+[Documentation home](https://github.com/matrixn/ContainerSafe/wiki/Home) · **v0.35**
 
 ### Start here
 
@@ -17,6 +17,7 @@
 ### Protect and recover
 
 - [Backup planning](https://github.com/matrixn/ContainerSafe/wiki/Backup-Planning)
+- [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups)
 - [Backup destinations](https://github.com/matrixn/ContainerSafe/wiki/Backup-Destinations)
 - [Backup and restore](https://github.com/matrixn/ContainerSafe/wiki/Backup-and-Restore)
 - [PC transfers](https://github.com/matrixn/ContainerSafe/wiki/PC-Transfers)

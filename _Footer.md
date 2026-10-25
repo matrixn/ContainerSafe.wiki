@@ -1,4 +1,4 @@
-**ContainerSafe 0.34** · Native Rust + Slint Docker backup preview. Documentation reviewed against source `096a112` on 2026-10-25.
+**ContainerSafe 0.35** · Native Rust + Slint Docker backup preview. Documentation reviewed against source `5fe3b03` on 2026-10-25.
 
 [Home](https://github.com/matrixn/ContainerSafe/wiki/Home) · [Security](https://github.com/matrixn/ContainerSafe/wiki/Security) · [Recovery](https://github.com/matrixn/ContainerSafe/wiki/Recovery) · [Documentation audit](https://github.com/matrixn/ContainerSafe/wiki/Documentation-Audit) · [Source code](https://github.com/matrixn/ContainerSafe) · [Releases](https://github.com/matrixn/ContainerSafe/releases) · [Issues](https://github.com/matrixn/ContainerSafe/issues)
 

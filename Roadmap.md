@@ -1,6 +1,6 @@
 # Roadmap and feature status
 
-Status reflects source version **0.34.0**, not a delivery promise. **Implemented** means executable code/UI exists. **Experimental** means present with limited isolated validation. **Planned** means absent or explicitly blocked; a model field or label alone is not a working feature.
+Status reflects source version **0.35.0**, not a delivery promise. **Implemented** means executable code/UI exists. **Experimental** means present with limited isolated validation. **Planned** means absent or explicitly blocked; a model field or label alone is not a working feature.
 
 ## Implemented in the preview
 
@@ -27,10 +27,17 @@ Status reflects source version **0.34.0**, not a delivery promise. **Implemented
 - [ ] End-to-end automation of every desktop operation.
 - [ ] General offline repository-open/import UI; current local workers still need plan context.
 
+## Database exports added in 0.35
+
+- [x] PostgreSQL all-database/role export; MariaDB/MySQL global-lock export.
+- [x] Redis/Valkey RDB, MongoDB replica-set archive with oplog, labelled SQLite online backup.
+- [x] Desktop preparation for direct, agent and PC destinations, private staging and fail-closed cleanup/retry rules.
+- [ ] Automatic imports and application-level restore validation in the desktop.
+
 ## Planned, not implemented
 
-- [ ] Working PostgreSQL/MySQL/MariaDB logical dump execution adapters.
-- [ ] Verified Redis/Valkey persistence backup adapter.
+- [ ] Custom database ports/accounts, database-scoped least-privilege strategies and coordinated cluster/PITR orchestration.
+- [ ] Redis Cluster orchestration and broader live Valkey/ACL-version validation.
 - [ ] Application-consistent coordination and database recovery validation.
 - [ ] Automatic Compose YAML/overrides/environment/dependency capture and recovery.
 - [ ] Scheduling, retention, pruning and monitored unattended execution.
@@ -42,7 +49,7 @@ Status reflects source version **0.34.0**, not a delivery promise. **Implemented
 flowchart LR
     A[Discovery and explicit file decisions] --> B[Manual encrypted file backup]
     B --> C[Verified transfers and file restore]
-    C --> D[Future database consistency adapters]
+    C --> D[Database imports and coordinated recovery]
     D --> E[Future scheduling and full application recovery]
 ```
 
@@ -50,4 +57,4 @@ The final two stages are proposed direction, not available controls or promised 
 
 ---
 
-**Source basis (reviewed snapshot):** [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/plan.rs), [src/preflight.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/preflight.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/model.rs).
+**Source basis (reviewed snapshot):** [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/plan.rs), [src/preflight.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/preflight.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/model.rs).

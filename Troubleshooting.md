@@ -51,7 +51,10 @@ An empty password file is unusable. [Server setup](https://github.com/matrixn/Co
 
 ## Plan, agent and restore errors
 
-- `Database dumps are not implemented yet. No backup was started...`: choose an executable file-only plan and explicitly exclude unsupported database operations.
+- `PostgreSQL export failed...`, `MariaDB export failed...`, `MySQL export failed...`, `Redis/Valkey export failed...`, `MongoDB export failed...` or `SQLite export failed...`: check the named in-container client, local default port, credentials, privileges and topology; raw stderr is withheld to avoid secret disclosure. See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups).
+- `Database export directory already exists...`: another attempt may be running or private partial dumps remain. Confirm inactivity and inspect the exact job directory; never reuse stale exports.
+- `Database staging is unsafe or inaccessible...`: use an existing SSH-owned restore folder outside ordinary sources/repository, with no group/other write permission.
+- `Database staging cleanup failed...`: a snapshot can have completed while private plaintext cleanup failed. Inspect snapshot status and the exact staging directory separately.
 - `Inventory changed. Refresh and review your selections.`: review refreshed source paths/policies.
 - `Agent unavailable: install the Linux agent and check executable/configuration permissions`: applies to **ContainerSafe Linux agent (advanced)**. Direct mode needs Restic, not an agent.
 - `Agent configuration differs from this plan...`: export/review/install the matching configuration.
@@ -84,4 +87,4 @@ See [FAQ](https://github.com/matrixn/ContainerSafe/wiki/FAQ), [Security](https:/
 
 ---
 
-**Source basis (reviewed snapshot):** [src/servers/connection.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/connection.rs), [src/servers/model.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/model.rs), [src/servers/private_key.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/private_key.rs), [src/backup.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/backup.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/model.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs).
+**Source basis (reviewed snapshot):** [src/servers/connection.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/connection.rs), [src/servers/model.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/model.rs), [src/servers/private_key.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/private_key.rs), [src/backup.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/backup.rs), [src/transfer/model.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/model.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs).

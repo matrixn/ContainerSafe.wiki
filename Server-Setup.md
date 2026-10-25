@@ -93,4 +93,9 @@ See [Backup destinations](https://github.com/matrixn/ContainerSafe/wiki/Backup-D
 
 ---
 
-**Source basis (reviewed snapshot):** [src/direct_backup.sh](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/direct_backup.sh), [src/servers/connection.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/connection.rs), [src/transfer/export_artifact.sh](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/export_artifact.sh), [src/transfer/reverse_tunnel.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/transfer/reverse_tunnel.rs).
+**Source basis (reviewed snapshot):** [src/direct_backup.sh](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/direct_backup.sh), [src/servers/connection.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/connection.rs), [src/transfer/export_artifact.sh](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/export_artifact.sh), [src/transfer/reverse_tunnel.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/transfer/reverse_tunnel.rs).
+
+
+## Database export workflow (0.35)
+
+See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups) for native export methods, private staging, credentials, DSM permissions, consistency boundaries and manual import. Restic file verification alone does not prove database/application recovery.

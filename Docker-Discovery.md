@@ -23,7 +23,7 @@ For each selection, inspect **SOURCE & RECOVERY METHOD** and **BACKUP SELECTION*
 
 Bind mounts and named-volume host paths are candidate persistent data. Known system mounts such as the Docker socket, time/hostname/resolver files are excluded. The Docker socket is explicitly flagged as privileged and excluded from backup candidates.
 
-Database detection uses image-name patterns: PostgreSQL, MariaDB, MySQL and Redis/Valkey. This is heuristic recognition, not an exhaustive service detector or a connection to a database. Storage sources shared by several members of a group are deduplicated by path, retaining the strongest risk classification.
+Database detection uses image-name patterns: PostgreSQL, MariaDB, MySQL, Redis/Valkey and MongoDB. SQLite is opt-in through `containersafe.database=sqlite` and `containersafe.sqlite.path` labels; it is not guessed from an image name. This is heuristic recognition, not an exhaustive service detector or a connection to a database. Storage sources shared by several members of a group are deduplicated by path, retaining the strongest risk classification.
 
 Regular file storage requires review. Some built-in large-data path patterns get explicit opt-in policy; this is not a general size estimator. Sources classified as database volumes require logical dumps or persistence review rather than generic file copying.
 
@@ -43,4 +43,4 @@ Continue with [Backup planning](https://github.com/matrixn/ContainerSafe/wiki/Ba
 
 ---
 
-**Source basis (reviewed snapshot):** [src/lib.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/lib.rs), [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/plan.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/main.rs).
+**Source basis (reviewed snapshot):** [src/lib.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/lib.rs), [src/plan.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/plan.rs), [native/src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/main.rs).

@@ -24,7 +24,7 @@
 
 **Initialize repository** creates a new encrypted repository once. Its server-folder parent must exist and be writable. Nonempty repositories are refused; initialization is not a password/lock repair action.
 
-**Back up now** re-discovers current Docker inventory and compares approved source paths/policies. It refuses storage classified by protected database policies, selected unimplemented logical dumps, empty sources and stale selections. Detection is heuristic; users must also review custom or embedded databases. Restic uses the execution account's permissions; containers are not stopped and concurrent application writes are not coordinated.
+**Back up now** re-discovers current Docker inventory and compares approved source paths/policies. It refuses raw storage classified by protected database policies and stale selections. Selected supported database exports run first in an exclusive private directory; an empty file selection is allowed when database exports are selected. Detection is heuristic; users must also review custom or embedded databases. Restic uses the execution account's permissions. Database tools run inside the selected running containers through the already verified Docker access method. MySQL/MariaDB holds a global read lock during export; no cross-service consistency is promised. See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups).
 
 A successful result includes the snapshot ID and file/byte/duration summary. Direct PC backups additionally run a full read-data check before success. Other destinations expose a separate **Check all data** operation; do not assume every remote backup already ran it.
 
@@ -61,4 +61,4 @@ Local worker operations use the saved pinned identity/binding without a new SSH 
 
 ---
 
-**Source basis (reviewed snapshot):** [src/direct_backup.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/direct_backup.rs), [src/direct_backup.sh](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/direct_backup.sh), [src/restic.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/restic.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs).
+**Source basis (reviewed snapshot):** [src/direct_backup.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/direct_backup.rs), [src/direct_backup.sh](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/direct_backup.sh), [src/restic.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/restic.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs).

@@ -59,4 +59,26 @@ The release workflow runs its declared checks on tags; it does not install all P
 
 ---
 
-**Source basis (reviewed snapshot):** [tests/ssh_integration.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/tests/ssh_integration.rs), [tests/restic_integration.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/tests/restic_integration.rs), [tests/pc_transfers.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/tests/pc_transfers.rs), [scripts/pc_transfer_fixture.py](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/scripts/pc_transfer_fixture.py), [scripts/smoke_gui.py](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/scripts/smoke_gui.py), [.github/workflows/release.yml](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/.github/workflows/release.yml).
+**Source basis (reviewed snapshot):** [tests/ssh_integration.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/tests/ssh_integration.rs), [tests/restic_integration.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/tests/restic_integration.rs), [tests/pc_transfers.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/tests/pc_transfers.rs), [scripts/pc_transfer_fixture.py](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/scripts/pc_transfer_fixture.py), [scripts/smoke_gui.py](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/scripts/smoke_gui.py), [.github/workflows/release.yml](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/.github/workflows/release.yml).
+
+
+## Database export workflow (0.35)
+
+See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups) for native export methods, private staging, credentials, DSM permissions, consistency boundaries and manual import. Restic file verification alone does not prove database/application recovery.
+
+
+## Checks run for 0.35
+
+- Root library: **44 passed**, two explicitly ignored fixture/OS-credential tests.
+- Native UI/state/export tests: **21 passed**.
+- Root/native Clippy with warnings denied; native Windows build; agent check without
+  default features; formatting, release metadata and **430-entry** translation validation.
+- New opt-in Linux Docker/Restic lab: native PostgreSQL 17, MariaDB 11.4, MySQL 8.4,
+  Redis 7, MongoDB 8 and SQLite exports, encrypted snapshot, full read-data check,
+  byte-identical isolated file restores, and native-client record/import checks.
+- The database fixture checks authenticated client conventions, non-reuse of existing
+  stages, missing-client failure, insecure-parent and overlap rejection. MongoDB standalone and Redis Cluster are explicitly rejected in the completed fixture run.
+- These tests do not establish production DSM compatibility, GUI click-through,
+  cross-service consistency, broad Valkey-version coverage, custom ports or automated
+  desktop database import. Existing v0.34 SSH/PC-transfer results above are historical;
+  those optional suites were not rerun as part of this database milestone.

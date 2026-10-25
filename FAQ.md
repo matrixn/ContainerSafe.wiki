@@ -18,7 +18,7 @@ Only groups with an enabled backup selection are shown. **No backup** or **Exclu
 
 ## Does Logical dump perform a database backup?
 
-No. PostgreSQL has a planning selection, but execution rejects it because the adapter is unimplemented. Recognized database policies block generic raw-volume inclusion; custom/embedded databases may escape heuristic detection. File-only backup is not a complete database-backed application backup.
+Yes, since 0.35: supported **Logical dump** selections prepare native exports before Restic encryption. PostgreSQL, MariaDB/MySQL, Redis/Valkey, MongoDB replica sets and explicitly labelled SQLite are available, with client/credential/topology requirements. Imports are manual; recognized live volumes remain blocked. See [Database backups](https://github.com/matrixn/ContainerSafe/wiki/Database-Backups).
 
 ## Are old This computer settings now SFTP Pull?
 
@@ -67,8 +67,8 @@ No. Installed binaries, per-user configuration, OS credentials and chosen reposi
 
 ## Is this Wiki a new release or proof of production support?
 
-No. It describes reviewed v0.34 source. The [documentation audit](https://github.com/matrixn/ContainerSafe/wiki/Documentation-Audit) states the evidence and checks; this task performs no commit/push or production backup.
+No. It describes reviewed v0.35 source. The [documentation audit](https://github.com/matrixn/ContainerSafe/wiki/Documentation-Audit) states the evidence and checks; documentation publication follows explicit user authorization; no production backup was used for this database milestone.
 
 ---
 
-**Source basis (reviewed snapshot):** [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/main.rs), [src/servers/model.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/servers/model.rs), [src/backup.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/src/backup.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/096a112aabfeffe23b135ec592be35f361a0de3c/native/src/backup_ui.rs).
+**Source basis (reviewed snapshot):** [src/main.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/main.rs), [src/servers/model.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/servers/model.rs), [src/backup.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/src/backup.rs), [native/src/backup_ui.rs](https://github.com/matrixn/ContainerSafe/blob/5fe3b036f3064fd2389523f60a70cb3c63167ce2/native/src/backup_ui.rs).
